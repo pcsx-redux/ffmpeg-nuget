@@ -1,5 +1,7 @@
 FROM ubuntu:22.04
 
+ARG FFMPEG_VERSION=9.0.2
+
 # The tzdata package isn't docker-friendly, and something pulls it.
 ENV DEBIAN_FRONTEND noninteractive
 ENV TZ Etc/GMT
@@ -12,40 +14,39 @@ mingw-w64-i686-dev mingw-w64-x86-64-dev gcc-mingw-w64-i686-win32 gcc-mingw-w64-x
 mono-runtime libmono-cil-dev
 
 RUN wget https://dist.nuget.org/win-x86-commandline/latest/nuget.exe
-RUN git clone --depth 1 --branch n5.1.3 https://git.ffmpeg.org/ffmpeg.git
 
-RUN wget https://mirror.msys2.org/mingw/mingw32/mingw-w64-i686-aom-3.5.0-1-any.pkg.tar.zst
-RUN wget https://mirror.msys2.org/mingw/mingw32/mingw-w64-i686-dav1d-1.0.0-1-any.pkg.tar.zst
-RUN wget https://mirror.msys2.org/mingw/mingw32/mingw-w64-i686-gsm-1.0.22-1-any.pkg.tar.zst
-RUN wget https://mirror.msys2.org/mingw/mingw32/mingw-w64-i686-lame-3.100-2-any.pkg.tar.zst
-RUN wget https://mirror.msys2.org/mingw/mingw32/mingw-w64-i686-libiconv-1.17-1-any.pkg.tar.zst
-RUN wget https://mirror.msys2.org/mingw/mingw32/mingw-w64-i686-libogg-1.3.5-1-any.pkg.tar.zst
-RUN wget https://mirror.msys2.org/mingw/mingw32/mingw-w64-i686-libtheora-1.1.1-7-any.pkg.tar.zst
-RUN wget https://mirror.msys2.org/mingw/mingw32/mingw-w64-i686-libvorbis-1.3.7-1-any.pkg.tar.zst
-RUN wget https://mirror.msys2.org/mingw/mingw32/mingw-w64-i686-libvpx-1.12.0-1-any.pkg.tar.zst
-RUN wget https://mirror.msys2.org/mingw/mingw32/mingw-w64-i686-libwebp-1.2.4-2-any.pkg.tar.zst
-RUN wget https://mirror.msys2.org/mingw/mingw32/mingw-w64-i686-shine-3.1.1-1-any.pkg.tar.xz
-RUN wget https://mirror.msys2.org/mingw/mingw32/mingw-w64-i686-speex-1.2.1-1-any.pkg.tar.zst
+RUN wget https://repo.msys2.org/mingw/mingw32/mingw-w64-i686-aom-3.14.1-1-any.pkg.tar.zst
+RUN wget https://repo.msys2.org/mingw/mingw32/mingw-w64-i686-dav1d-1.5.4-1-any.pkg.tar.zst
+RUN wget https://repo.msys2.org/mingw/mingw32/mingw-w64-i686-gsm-1.0.24-1-any.pkg.tar.zst
+RUN wget https://repo.msys2.org/mingw/mingw32/mingw-w64-i686-lame-3.100-3-any.pkg.tar.zst
+RUN wget https://repo.msys2.org/mingw/mingw32/mingw-w64-i686-libiconv-1.19-1-any.pkg.tar.zst
+RUN wget https://repo.msys2.org/mingw/mingw32/mingw-w64-i686-libogg-1.3.6-1-any.pkg.tar.zst
+RUN wget https://repo.msys2.org/mingw/mingw32/mingw-w64-i686-libtheora-1.2.0-1-any.pkg.tar.zst
+RUN wget https://repo.msys2.org/mingw/mingw32/mingw-w64-i686-libvorbis-1.3.7-3-any.pkg.tar.zst
+RUN wget https://repo.msys2.org/mingw/mingw32/mingw-w64-i686-libvpx-1.16.0-1-any.pkg.tar.zst
+RUN wget https://repo.msys2.org/mingw/mingw32/mingw-w64-i686-libwebp-1.6.0-1-any.pkg.tar.zst
+RUN wget https://repo.msys2.org/mingw/mingw32/mingw-w64-i686-shine-3.1.1-2-any.pkg.tar.zst
+RUN wget https://repo.msys2.org/mingw/mingw32/mingw-w64-i686-speex-1.2.1-1-any.pkg.tar.zst
+RUN wget https://repo.msys2.org/mingw/mingw64/mingw-w64-x86_64-aom-3.15.2-1-any.pkg.tar.zst
+RUN wget https://repo.msys2.org/mingw/mingw64/mingw-w64-x86_64-dav1d-1.5.4-1-any.pkg.tar.zst
+RUN wget https://repo.msys2.org/mingw/mingw64/mingw-w64-x86_64-gsm-1.0.24-1-any.pkg.tar.zst
+RUN wget https://repo.msys2.org/mingw/mingw64/mingw-w64-x86_64-lame-3.100-3-any.pkg.tar.zst
+RUN wget https://repo.msys2.org/mingw/mingw64/mingw-w64-x86_64-libiconv-1.19-1-any.pkg.tar.zst
+RUN wget https://repo.msys2.org/mingw/mingw64/mingw-w64-x86_64-libogg-1.3.6-1-any.pkg.tar.zst
+RUN wget https://repo.msys2.org/mingw/mingw64/mingw-w64-x86_64-libtheora-1.2.0-1-any.pkg.tar.zst
+RUN wget https://repo.msys2.org/mingw/mingw64/mingw-w64-x86_64-libvorbis-1.3.7-3-any.pkg.tar.zst
+RUN wget https://repo.msys2.org/mingw/mingw64/mingw-w64-x86_64-libvpx-1.17.0-1-any.pkg.tar.zst
+RUN wget https://repo.msys2.org/mingw/mingw64/mingw-w64-x86_64-libwebp-1.6.0-1-any.pkg.tar.zst
+RUN wget https://repo.msys2.org/mingw/mingw64/mingw-w64-x86_64-shine-3.1.1-2-any.pkg.tar.zst
+RUN wget https://repo.msys2.org/mingw/mingw64/mingw-w64-x86_64-speex-1.2.1-1-any.pkg.tar.zst
 
-RUN wget https://mirror.msys2.org/mingw/mingw64/mingw-w64-x86_64-aom-3.5.0-1-any.pkg.tar.zst
-RUN wget https://mirror.msys2.org/mingw/mingw64/mingw-w64-x86_64-dav1d-1.0.0-1-any.pkg.tar.zst
-RUN wget https://mirror.msys2.org/mingw/mingw64/mingw-w64-x86_64-gsm-1.0.22-1-any.pkg.tar.zst
-RUN wget https://mirror.msys2.org/mingw/mingw64/mingw-w64-x86_64-lame-3.100-2-any.pkg.tar.zst
-RUN wget https://mirror.msys2.org/mingw/mingw64/mingw-w64-x86_64-libiconv-1.17-1-any.pkg.tar.zst
-RUN wget https://mirror.msys2.org/mingw/mingw64/mingw-w64-x86_64-libogg-1.3.5-1-any.pkg.tar.zst
-RUN wget https://mirror.msys2.org/mingw/mingw64/mingw-w64-x86_64-libtheora-1.1.1-7-any.pkg.tar.zst
-RUN wget https://mirror.msys2.org/mingw/mingw64/mingw-w64-x86_64-libvorbis-1.3.7-1-any.pkg.tar.zst
-RUN wget https://mirror.msys2.org/mingw/mingw64/mingw-w64-x86_64-libvpx-1.12.0-1-any.pkg.tar.zst
-RUN wget https://mirror.msys2.org/mingw/mingw64/mingw-w64-x86_64-libwebp-1.2.4-2-any.pkg.tar.zst
-RUN wget https://mirror.msys2.org/mingw/mingw64/mingw-w64-x86_64-shine-3.1.1-1-any.pkg.tar.xz
-RUN wget https://mirror.msys2.org/mingw/mingw64/mingw-w64-x86_64-speex-1.2.1-1-any.pkg.tar.zst
 
-RUN wget https://zlib.net/zlib-1.3.tar.gz
+RUN wget https://zlib.net/fossils/zlib-1.3.tar.gz
 
 RUN mkdir msys2
 WORKDIR /msys2
 RUN for f in ../*.tar.zst ; do tar xvf $f ; done
-RUN for f in ../*.tar.xz ; do tar xvf $f ; done
+RUN for f in ../*.tar.xz ; do [ -e "$f" ] && tar xvf $f ; done; true
 RUN find . -name *dll* -exec rm {} \;
 RUN cp -rv mingw32/* /usr/i686-w64-mingw32
 RUN cp -rv mingw64/* /usr/x86_64-w64-mingw32
@@ -75,6 +76,8 @@ SHARED_MODE=0 \
 PREFIX=x86_64-w64-mingw32- \
 install
 
+WORKDIR /
+RUN git clone --depth 1 --branch n${FFMPEG_VERSION} https://git.ffmpeg.org/ffmpeg.git
 WORKDIR /ffmpeg
 
 RUN ./configure \
@@ -98,11 +101,11 @@ RUN ./configure \
 --enable-libwebp \
 --enable-schannel \
 --enable-w32threads \
---enable-zlib
+--enable-zlib --extra-libs="-l:libssp.a -lpthread"
 
 #RUN cat ffbuild/config.log && false
 
-RUN make -j && make install
+RUN make -j$(nproc) && make install
 RUN git clean -f -d -x
 
 RUN ./configure \
@@ -126,9 +129,9 @@ RUN ./configure \
 --enable-libwebp \
 --enable-schannel \
 --enable-w32threads \
---enable-zlib
+--enable-zlib --extra-libs="-l:libssp.a -lpthread"
 
-RUN make -j && make install
+RUN make -j$(nproc) && make install
 RUN git clean -f -d -x
 
 RUN mkdir -p /ffmpeg-package-lgpl2/build/native/bin/Win32
@@ -165,9 +168,9 @@ RUN ./configure \
 --enable-libwebp \
 --enable-schannel \
 --enable-w32threads \
---enable-zlib
+--enable-zlib --extra-libs="-l:libssp.a -lpthread"
 
-RUN make -j && make install
+RUN make -j$(nproc) && make install
 RUN git clean -f -d -x
 
 RUN ./configure \
@@ -191,9 +194,9 @@ RUN ./configure \
 --enable-libwebp \
 --enable-schannel \
 --enable-w32threads \
---enable-zlib
+--enable-zlib --extra-libs="-l:libssp.a -lpthread"
 
-RUN make -j && make install
+RUN make -j$(nproc) && make install
 RUN git clean -f -d -x
 
 RUN mkdir -p /ffmpeg-package-lgpl3/build/native/bin/Win32
@@ -230,9 +233,9 @@ RUN ./configure \
 --enable-libwebp \
 --enable-schannel \
 --enable-w32threads \
---enable-zlib
+--enable-zlib --extra-libs="-l:libssp.a -lpthread"
 
-RUN make -j && make install
+RUN make -j$(nproc) && make install
 RUN git clean -f -d -x
 
 RUN ./configure \
@@ -256,9 +259,9 @@ RUN ./configure \
 --enable-libwebp \
 --enable-schannel \
 --enable-w32threads \
---enable-zlib
+--enable-zlib --extra-libs="-l:libssp.a -lpthread"
 
-RUN make -j && make install
+RUN make -j$(nproc) && make install
 RUN git clean -f -d -x
 
 RUN mkdir -p /ffmpeg-package-gpl2/build/native/bin/Win32
@@ -295,9 +298,9 @@ RUN ./configure \
 --enable-libwebp \
 --enable-schannel \
 --enable-w32threads \
---enable-zlib
+--enable-zlib --extra-libs="-l:libssp.a -lpthread"
 
-RUN make -j && make install
+RUN make -j$(nproc) && make install
 RUN git clean -f -d -x
 
 RUN ./configure \
@@ -321,9 +324,9 @@ RUN ./configure \
 --enable-libwebp \
 --enable-schannel \
 --enable-w32threads \
---enable-zlib
+--enable-zlib --extra-libs="-l:libssp.a -lpthread"
 
-RUN make -j && make install
+RUN make -j$(nproc) && make install
 RUN git clean -f -d -x
 
 RUN mkdir -p /ffmpeg-package-gpl3/build/native/bin/Win32
@@ -347,6 +350,10 @@ COPY ffmpeg-lite.lgpl.native.targets /libffmpeg-lite.lgpl3.native.targets
 COPY ffmpeg-lite.gpl.native.targets /libffmpeg-lite.gpl2.native.targets
 COPY ffmpeg-lite.gpl.native.targets /libffmpeg-lite.gpl3.native.targets
 
+RUN wget -O nuget.exe https://dist.nuget.org/win-x86-commandline/v6.7.0/nuget.exe
+# FFmpeg 8.0 removed libpostproc.
+RUN if [ "${FFMPEG_VERSION%%.*}" -ge 8 ]; then sed -i "/libpostproc/d" /ffmpeg-lite.gpl2.native.nuspec /ffmpeg-lite.gpl3.native.nuspec && sed -i "s/postproc.lib;//" /libffmpeg-lite.gpl2.native.targets /libffmpeg-lite.gpl3.native.targets && ! grep -l postproc /*.nuspec /*.targets; fi
+RUN sed -i "s#<version>5.1.3</version>#<version>${FFMPEG_VERSION}</version>#" /*.nuspec && grep -c "<version>${FFMPEG_VERSION}</version>" /*.nuspec
 RUN mono nuget.exe pack ffmpeg-lite.lgpl2.native.nuspec
 RUN mono nuget.exe pack ffmpeg-lite.lgpl3.native.nuspec
 RUN mono nuget.exe pack ffmpeg-lite.gpl2.native.nuspec
